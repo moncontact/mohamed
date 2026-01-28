@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6 - Librairies Épiques | H@CKERBOY Python</title>
+    <style>
+        body{background:linear-gradient(135deg,#1e1b4b 0%,#7c3aed 50%,#8b5cf6 100%);}
+.libs-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.lib-card{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.4);transition:all .4s;}
+.lib-card:hover{background:rgba(139,92,246,.25);border-color:#8b5cf6;transform:translateY(-12px);}
+.run-btn{background:linear-gradient(135deg,#8b5cf6,#a78bfa);}
+    </style>
+</head>
+<body>
+    <header class="module-hero">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn">← Accueil</a>
+            <a href="module5.html" class="prev-module">← Module 5</a>
+            <a href="module7.html" class="next-module">Module 7 →</a>
+        </div>
+        <div class="module-header">
+            <div class="module-badge">6️⃣ MODULE 6</div>
+            <h1>Librairies - Les Super-Armes</h1>
+            <p>Requests, Pandas, Selenium... Passe de noob à god en 1 import.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <section class="lesson-section">
+            <h2>🌐 1. requests - Roi des APIs</h2>
+            <p>Comme curl mais en Python. Récupère prix crypto, météo...</p>
+            
+            <pre><code>import requests
+
+# Prix BTC
+response = requests.get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
+data = response.json()
+btc_price = data["bitcoin"]["usd"]
+print(f"BTC: ${btc_price:,}")
+
+# Headers (pro)
+headers = {"User-Agent": "H@CKERBOY"}
+r = requests.get("https://httpbin.org/json", headers=headers)
+print(r.json())</code></pre>
+
+            <h3>POST requests (envoyer données)</h3>
+            <pre><code># Login API
+data = {"username": "hackerboy", "password": "secret123"}
+response = requests.post("https://api.example.com/login", json=data)
+if response.status_code == 200:
+    token = response.json()["token"]
+    print("Connecté !")</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>📈 2. pandas - Excel sur Steroides</h2>
+            <p>Tes trades, stats en DataFrame magique.</p>
+            <pre><code>import pandas as pd
+
+# CSV → DataFrame
+df = pd.read_csv("trades.csv")
+print(df.head())  # 5 premières lignes
+
+# Stats auto
+print("Moyenne profit:", df["Profit"].mean())
+print("Meilleur trade:", df["Profit"].max())
+
+# Filtrer
+bons_trades = df[df["Profit"] > 1000]
+print(bons_trades)
+
+# Grouper
+par_crypto = df.groupby("Crypto")["Profit"].sum()
+print(par_crypto)</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>🤖 3. Selenium - Pilote Chrome</h2>
+            <p>Automatise TikTok, Instagram, n'importe quel site.</p>
+            <pre><code>from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+
+# Chrome driver
+driver = webdriver.Chrome()
+driver.get("https://www.tiktok.com")
+
+# Trouver like button
+like_btn = driver.find_element(By.XPATH, "//button[@aria-label='Like']")
+like_btn.click()
+
+time.sleep(2)
+driver.quit()</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>⚙️ 4. Autres Armes Épiques</h2>
+            <div class="libs-grid">
+                <div class="lib-card">
+                    <h4>dotenv</h4>
+                    <p>API keys sécurisées</p>
+                    <code>from dotenv import load_dotenv<br>load_dotenv()</code>
+                </div>
+                <div class="lib-card">
+                    <h4>telebot</h4>
+                    <p>Bot Telegram</p>
+                    <code>import telebot<br>bot = telebot.TeleBot("TOKEN")</code>
+                </div>
+                <div class="lib-card">
+                    <h4>matplotlib</h4>
+                    <p>Graphs trading</p>
+                    <code>import matplotlib.pyplot as plt</code>
+                </div>
+            </div>
+
+            <h3>Installation pip</h3>
+            <pre><code>pip install requests pandas selenium python-dotenv pyTelegramBotAPI matplotlib</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>🚀 Projet Final Module : Crypto Tracker</h2>
+            <pre><code>import requests
+import pandas as pd
+
+def tracker_crypto():
+    cryptos = ["bitcoin", "ethereum", "solana"]
+    data = []
+    
+    for crypto in cryptos:
+        r = requests.get(f"https://api.coingecko.com/api/v3/simple/price?ids={crypto}&vs_currencies=usd")
+        prix = r.json()[crypto]["usd"]
+        data.append({"crypto": crypto, "prix": prix})
+    
+    df = pd.DataFrame(data)
+    df.to_csv("crypto_live.csv", index=False)
+    print(df)
+
+tracker_crypto()</code></pre>
+        </section>
+
+        <section class="module-end">
+            <div class="libs-badges">
+                <span>✅ requests.get/post</span>
+                <span>✅ pandas DataFrame</span>
+                <span>✅ selenium driver</span>
+                <span>✅ pip install</span>
+            </div>
+            <a href="module7.html" class="next-module-big">🏆 Module 7 : Projets Finals</a>
+        </section>
+    </main>
+</body>
+</html>

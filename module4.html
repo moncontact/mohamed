@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4 - Fonctions Puissantes | H@CKERBOY Python</title>
+    <style>
+        body{background:linear-gradient(135deg,#1e293b 0%,#1e40af 50%,#1d4ed8 100%);}
+.params-examples{background:rgba(59,130,246,.15);border-left:5px solid #3b82f6;padding:2.5rem;border-radius:0 25px 25px 0;margin:2rem 0;}
+.function-badge{background:linear-gradient(135deg,#3b82f6,#60a5fa);color:white;padding:1rem 2rem;border-radius:30px;font-weight:700;display:inline-block;margin:1rem 0;box-shadow:0 10px 30px rgba(59,130,246,.4);}
+    </style>
+</head>
+<body>
+    <header class="module-hero">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn">← Accueil</a>
+            <a href="module3.html" class="prev-module">← Module 3</a>
+            <a href="module5.html" class="next-module">Module 5 →</a>
+        </div>
+        <div class="module-header">
+            <div class="module-badge">4️⃣ MODULE 4</div>
+            <h1>Fonctions - Tes Super-Pouvoirs Réutilisables</h1>
+            <p>Définis tes propres commandes. DRY principle (Don't Repeat Yourself).</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <section class="lesson-section">
+            <h2>⚙️ 1. Créer une Fonction - Ta Machine à Café</h2>
+            <p>Une fonction = recette magique. Tu l'appelles quand tu veux.</p>
+            
+            <pre><code>def saluer(nom):
+    """Docstring: dit bonjour"""
+    print(f"Yo {nom}, prêt à coder ? 🔥")
+
+# Utiliser
+saluer("H@CKERBOY")
+saluer("Ali")</code></pre>
+
+            <h3>Sans paramètres (simple)</h3>
+            <pre><code>def menu():
+    print("=== H@CKER MENU ===")
+    print("1. Trading")
+    print("2. Code")
+    print("3. Chill")
+
+menu()</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>📥 2. Paramètres - Les Ingrédients</h2>
+            <div class="params-examples">
+                <pre><code># Positionnels
+def calculer(a, b):
+    return a + b
+
+print(calculer(5, 3))  # 8
+
+# Nommés
+print(calculer(b=10, a=20))  # 30
+
+# Par défaut
+def profil(nom, age=17, ville="Bamako"):
+    print(f"{nom}, {age} ans, {ville}")
+
+profil("H@CKERBOY")  # Bamako par défaut
+profil("Ali", ville="Kayes")</code></pre>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>📤 3. return - La Récompense</h2>
+            <p>Fonction sans return = bavard. Avec return = machine productive.</p>
+            <pre><code>def puissance(base, exposant):
+    resultat = 1
+    for i in range(exposant):
+        resultat *= base
+    return resultat
+
+print(puissance(2, 10))  # 1024</code></pre>
+
+            <h3>Multiple returns</h3>
+            <pre><code>def analyser_note(note):
+    if note >= 16:
+        return "Excellent", "A+"
+    elif note >= 12:
+        return "Bon", "B"
+    else:
+        return "Travail", "C"
+
+resultat, grade = analyser_note(17)
+print(resultat, grade)</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>🏗️ 4. Fonctions Avancées</h2>
+            
+            <h4>Args/Kwargs (illimité)</h4>
+            <pre><code>def moyenne(*notes):
+    return sum(notes) / len(notes)
+
+print(moyenne(12, 15, 18, 14))  # 14.75
+
+def profil_complet(**infos):
+    for cle, val in infos.items():
+        print(f"{cle}: {val}")
+
+profil_complet(nom="H@CKER", age=17, skills="Python,JS")</code></pre>
+
+            <h4>Lambda (one-liner)</h4>
+            <pre><code>carre = lambda x: x**2
+print(carre(7))  # 49</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>🎯 Projet : Calculatrice H@CKER</h2>
+            <pre><code>def calc_hacker(op, *nombres):
+    if op == "+":
+        return sum(nombres)
+    elif op == "*":
+        total = 1
+        for n in nombres:
+            total *= n
+        return total
+    else:
+        return "Opération inconnue"
+
+print(calc_hacker("+", 10, 20, 30))     # 60
+print(calc_hacker("*", 2, 3, 4))        # 24</code></pre>
+        </section>
+
+        <section class="module-end">
+            <div class="summary-badges">
+                <span>✅ def nom():</span>
+                <span>✅ params / return</span>
+                <span>✅ *args / **kwargs</span>
+                <span>✅ lambda one-liner</span>
+            </div>
+            <a href="module5.html" class="next-module-big">🚀 Module 5 : Fichiers</a>
+        </section>
+    </main>
+</body>
+</html>

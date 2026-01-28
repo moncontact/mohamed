@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H@CKERBOY Python Masterclass - Modules 1-7</title>
+    <style>
+        /* ==============================
+   RESET & BASE
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #0a0f1f, #02040a);
+    color: #e6f1ff;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   CYBER BACKGROUND FX
+============================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(120deg, rgba(0,255,170,0.08), transparent 40%),
+        linear-gradient(300deg, rgba(140,0,255,0.08), transparent 40%);
+    z-index: -1;
+    animation: bgMove 20s infinite alternate ease-in-out;
+}
+
+@keyframes bgMove {
+    0% { transform: translateX(-2%) translateY(-2%); }
+    100% { transform: translateX(2%) translateY(2%); }
+}
+
+/* ==============================
+   NAVBAR
+============================== */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 15, 30, 0.6);
+    border-bottom: 1px solid rgba(0,255,170,0.15);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, #00ffb2, #9b5cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #cfe7ff;
+    position: relative;
+    font-weight: 500;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #00ffb2, #9b5cff);
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 2rem;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    background: linear-gradient(90deg, #00ffb2, #9b5cff, #00ffb2);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 5s infinite linear;
+}
+
+@keyframes gradientFlow {
+    from { background-position: 0%; }
+    to { background-position: 200%; }
+}
+
+.hero-desc {
+    margin: 1.5rem auto 3rem;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #b7cfff;
+}
+
+/* ==============================
+   CTA BUTTONS
+============================== */
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-primary,
+.cta-secondary {
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.35s ease;
+}
+
+.cta-primary {
+    background: linear-gradient(90deg, #00ffb2, #9b5cff);
+    color: #02040a;
+    box-shadow: 0 0 40px rgba(0,255,178,0.4);
+}
+
+.cta-primary:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 60px rgba(155,92,255,0.7);
+}
+
+.cta-secondary {
+    border: 1px solid rgba(0,255,178,0.4);
+    color: #e6f1ff;
+    backdrop-filter: blur(10px);
+}
+
+.cta-secondary:hover {
+    background: rgba(0,255,178,0.15);
+}
+
+/* ==============================
+   MODULES SECTION
+============================== */
+.modules-section {
+    padding: 8rem 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 4rem;
+    background: linear-gradient(90deg, #9b5cff, #00ffb2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+}
+
+/* ==============================
+   MODULE CARDS (🔥)
+============================== */
+.module-card {
+    position: relative;
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    background: rgba(10,15,35,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0,255,178,0.15);
+    transition: 0.4s ease;
+    overflow: hidden;
+}
+
+.module-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(120deg, transparent, rgba(0,255,178,0.4), transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.module-card:hover::before {
+    opacity: 1;
+}
+
+.module-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.module-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.module-card p {
+    font-size: 0.95rem;
+    color: #b7cfff;
+    line-height: 1.5;
+}
+
+.module-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #00ffb2;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.module-link:hover {
+    text-shadow: 0 0 10px #00ffb2;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+.footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(0,255,178,0.1);
+    background: rgba(10,15,30,0.6);
+}
+
+.footer p {
+    font-size: 0.9rem;
+    color: #8fa8ff;
+}
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>☠️ 𝔻𝕖𝕖𝕡𝕞𝕠𝕙𝕒</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="ideedeformation.html">Idée</a></li>
+                    <li><a href="pythonavantages.html">Python</a></li>
+                    <li><a 
+            </div>
+        </nav>
+        <div class="hero-content">
+            <h1 class="hero-title">Python Masterclass</h1>
+            <p class="hero-desc">De zéro à 𝔼𝕩𝕡𝕖𝕣𝕥 en 7 modules ultra-détaillés. Apprends comme un enfant de 5 ans, avec des exemples simples et des explications infinies.</p>
+            <div class="cta-buttons">
+                <a href="module1.html" class="cta-primary">🚀 Débuter Module 1</a>
+                <a href="#modules" class="cta-secondary">Voir tous les modules</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="modules" class="modules-section">
+        <div class="container">
+            <h2 class="section-title">Les 7 Modules Épiques</h2>
+            <div class="modules-grid">
+                <div class="module-card" data-module="1">
+                    <div class="module-icon">1️⃣</div>
+                    <h3>Les Bases Absolues</h3>
+                    <p>Variables, print, input... expliqué comme à un gamin de 5 ans</p>
+                    <a href="module1.html" class="module-link">Entrer →</a>
+                </div>
+                <div class="module-card" data-module="2">
+                    <div class="module-icon">2️⃣</div>
+                    <h3>Conditions & Boucles</h3>
+                    <p>If/else, while, for... avec 50 exemples concrets</p>
+                    <a href="module2.html" class="module-link">Entrer →</a>
+                </div>
+                <div class="module-card" data-module="3">
+                    <div class="module-icon">3️⃣</div>
+                    <h3>Listes & Dicos</h3>
+                    <p>Stockage de données comme un pro</p>
+                    <a href="module3.html" class="module-link">Entrer →</a>
+                </div>
+                <div class="module-card" data-module="4">
+                    <div class="module-icon">4️⃣</div>
+                    <h3>Fonctions Puissantes</h3>
+                    <p>Tes propres fonctions réutilisables</p>
+                    <a href="module4.html" class="module-link">Entrer →</a>
+                </div>
+                <div class="module-card" data-module="5">
+                    <div class="module-icon">5️⃣</div>
+                    <h3>Fichiers & Données</h3>
+                    <p>Lire/écrire fichiers, JSON, CSV</p>
+                    <a href="module5.html" class="module-link">Entrer →</a>
+                </div>
+                <div class="module-card" data-module="6">
+                    <div class="module-icon">6️⃣</div>
+                    <h3>Libs Épiques</h3>
+                    <p>Requests, Pandas, Selenium... le vrai power</p>
+                    <a href="module6.html" class="module-link">Entrer →</a>
+                </div>
+                <div class="module-card" data-module="7">
+                    <div class="module-icon">7️⃣</div>
+                    <h3>Projets Finals</h3>
+                    <p>Bot Telegram, Web Scraper, Trading Bot</p>
+                    <a href="module7.html" class="module-link">Entrer →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 𝔻𝕖𝕖𝕡𝕞𝕠𝕙𝕒 Python Masterclass. Formée pour dominer l'avenir digital. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+/* Smooth scroll SANS casser les liens */
+document.addEventListener("click", function (e) {
+    const link = e.target.closest("a");
+
+    if (!link) return;
+
+    const href = link.getAttribute("href");
+
+    /* Seulement les ancres internes EXACTES */
+    if (href && href.startsWith("#")) {
+        const target = document.querySelector(href);
+        if (!target) return;
+
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+    }
+});
+
+/* Hover effects modules */
+document.querySelectorAll('.module-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-10px) scale(1.02)';
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) scale(1)';
+    });
+});
+</script>
+</body>
+</html>

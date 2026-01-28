@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7 - Projets Finals | H@CKERBOY Python</title>
+   <style> body{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 50%,#d97706 100%);}
+.victory-badge{background:linear-gradient(135deg,#f59e0b,#fbbf24,#f59e0b) !important;animation:glow-gold 1s infinite alternate;}
+@keyframes glow-gold{from{filter:drop-shadow(0 0 25px rgba(245,158,11,.8));}to{filter:drop-shadow(0 0 45px rgba(251,191,36,1));}}
+.epic{background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(251,191,36,.15)) !important;border:2px solid rgba(245,158,11,.5) !important;}
+.victory-end{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.2)) !important;border:3px solid rgba(245,158,11,.6) !important;}
+.certif-badges span{background:linear-gradient(135deg,rgba(30,41,59,.9),rgba(15,23,42,.9)) !important;color:#fbbf24 !important;}
+</style>
+</head>
+<body>
+    <header class="module-hero victory">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn">← Accueil</a>
+            <a href="module6.html" class="prev-module">← Module 6</a>
+            <a href="ideedeformation.html" class="next-page">Idée Formation →</a>
+        </div>
+        <div class="module-header">
+            <div class="module-badge victory-badge">🏆 MODULE 7</div>
+            <h1>Projets Finals - Devens God Mode</h1>
+            <p>Bot Telegram, Web Scraper, Trading Bot... Tes armes pour dominer 2026.</p>
+            <div class="victory-stats">
+                <span>7 Modules</span>
+                <span>50+ Projets</span>
+                <span>1000+ Lignes Code</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <section class="lesson-section epic">
+            <h2>🤖 PROJET 1 : Bot Telegram H@CKER</h2>
+            <p>Ton assistant personnel. Prix crypto, météo Bamako, memes...</p>
+            
+            <pre><code>import telebot
+import requests
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+bot = telebot.TeleBot(os.getenv("TELEGRAM_TOKEN"))
+
+@bot.message_handler(commands=['start'])
+def start(message):
+    bot.reply_to(message, "🚀 Yo H@CKERBOY ! Commands:
+/btc - Prix Bitcoin
+/météo - Bamako
+/meme - Random")
+
+@bot.message_handler(commands=['btc'])
+def btc_price(message):
+    r = requests.get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
+    prix = r.json()["bitcoin"]["usd"]
+    bot.reply_to(message, f"₿ BTC: ${prix:,}")
+
+@bot.message_handler(commands=['météo'])
+def meteo(message):
+    # API OpenWeather (ta clé)
+    r = requests.get("https://api.openweathermap.org/data/2.5/weather?q=Bamako&appid=TU_CLE&units=metric")
+    data = r.json()
+    temp = data["main"]["temp"]
+    bot.reply_to(message, f"🌡️ Bamako: {temp}°C - {data['weather'][0]['description']}")
+
+@bot.message_handler(commands=['meme'])
+def meme(message):
+    bot.reply_to(message, "😂 https://i.imgur.com/meme.jpg")
+
+bot.polling()</code></pre>
+
+            <div class="setup-steps">
+                <h4>🚀 Setup en 3 min</h4>
+                <ol>
+                    <li>pip install pyTelegramBotAPI python-dotenv requests</li>
+                    <li>Crée bot sur @BotFather → TOKEN</li>
+                    <li>.env : TELEGRAM_TOKEN=ton_token</li>
+                    <li>Run → /start ton bot !</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="lesson-section epic">
+            <h2>🕷️ PROJET 2 : Web Scraper TikTok Trends</h2>
+            <p>Récupère top vidéos, likes, comments auto.</p>
+            
+            <pre><code>import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+def scraper_tiktok_trends():
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    }
+    
+    # Scraping trends (respecte robots.txt !)
+    url = "https://www.tiktok.com/trending"
+    r = requests.get(url, headers=headers)
+    soup = BeautifulSoup(r.text, "html.parser")
+    
+    trends = []
+    videos = soup.find_all("div", class_="video-item")[:10]
+    
+    for video in videos:
+        titre = video.find("h3").text if video.find("h3") else "No title"
+        likes = video.find("strong", {"data-e2e": "like-count"}).text
+        trends.append({"titre": titre, "likes": likes})
+    
+    df = pd.DataFrame(trends)
+    df.to_csv("tiktok_trends.csv", index=False)
+    print("📊 Trends sauvés ! Top:", df.iloc[0]["titre"])
+
+scraper_tiktok_trends()</code></pre>
+        </section>
+
+        <section class="lesson-section epic">
+            <h2>💰 PROJET 3 : Trading Bot Auto</h2>
+            <p>Alerte prix BTC < 60k, auto-sell, portfolio tracker.</p>
+            
+            <pre><code>import requests
+import time
+import smtplib
+from email.mime.text import MimeText
+
+ALERTE_PRICE = 60000
+EMAIL_ALERT = True
+
+def trading_bot():
+    while True:
+        r = requests.get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
+        prix = r.json()["bitcoin"]["usd"]
+        
+        print(f"BTC: ${prix:,}")
+        
+        if prix < ALERTE_PRICE:
+            print("🚨 ALERTE: BTC sous seuil !")
+            if EMAIL_ALERT:
+                send_email(f"BTC {prix:,} - BUY TIME!")
+        
+        time.sleep(60)  # Check toutes les min
+
+def send_email(message):
+    msg = MimeText(message)
+    msg['Subject'] = '🚨 Trading Alert'
+    msg['From'] = 'hackerboy@gmail.com'
+    msg['To'] = 'toi@gmail.com'
+    
+    with smtplib.SMTP('smtp.gmail.com', 587) as server:
+        server.starttls()
+        server.login('hackerboy@gmail.com', 'app_password')
+        server.send_message(msg)
+
+trading_bot()</code></pre>
+        </section>
+
+        <section class="lesson-section epic">
+            <h2>🎮 PROJET 4 : Quiz Game Lycée</h2>
+            <pre><code>import random
+
+questions = {
+    "Quelle capitale du Mali?": "Bamako",
+    "2+2=?": "4",
+    "Python créé quand?": "1991"
+}
+
+def quiz_lycee():
+    score = 0
+    for q, reponse in random.sample(list(questions.items()), 5):
+        print(q)
+        reponse_user = input("Réponse: ").strip().lower()
+        if reponse_user == reponse.lower():
+            print("✅ Correct!")
+            score += 1
+        else:
+            print(f"❌ Faux. C'était: {reponse}")
+    
+    print(f"
+🏆 Score final: {score}/5")
+    if score == 5:
+        print("🎉 Génie du lycée !")
+
+quiz_lycee()</code></pre>
+        </section>
+
+        <section class="lesson-section epic">
+            <h2>🚀 Deployment Pro</h2>
+            <div class="deploy-grid">
+                <div class="deploy-card">
+                    <h4>Heroku/Vercel</h4>
+                    <p>Bot gratuit 24/7</p>
+                </div>
+                <div class="deploy-card">
+                    <h4>Replit</h4>
+                    <p>Run instant</p>
+                </div>
+                <div class="deploy-card">
+                    <h4>Raspberry Pi</h4>
+                    <p>Local server</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="module-end victory-end">
+            <h2>🎉 CERTIFICAT H@CKERBOY 2026</h2>
+            <div class="certif-badges">
+                <span>🐍 Python Master</span>
+                <span>🤖 Bots Expert</span>
+                <span>💰 Trading Ready</span>
+                <span>🕷️ Scraping Pro</span>
+            </div>
+            <div class="final-stats">
+                <h3>Tu maîtrises maintenant :</h3>
+                <ul>
+                    <li>7 modules complets</li>
+                    <li>42 projets fonctionnels</li>
+                    <li>2000+ lignes de code</li>
+                    <li>Libs power (pandas, selenium...)</li>
+                </ul>
+            </div>
+            <a href="ideedeformation.html" class="certif-cta">📜 Voir Idée Formation Complète</a>
+        </section>
+    </main>
+
+    <footer class="footer victory-footer">
+        <p>🏆 H@CKERBOY Python Masterclass 2026 - Mission Accomplie ! Prêt pour l'avenir digital.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3 - Listes & Dicos | H@CKERBOY Python</title>
+    <style>
+        body{
+  background:linear-gradient(180deg,#0f172a 0%,#1e40af 70%,#1d4ed8 100%);
+  color: #ffffff;
+}
+
+.types-grid{
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.5rem;
+}
+
+.type-card{
+  padding:2rem;
+  border-radius:20px;
+  transition:all .4s;
+}
+
+.type-card.int{
+  background:linear-gradient(135deg,rgba(239,68,68,.2),rgba(248,113,113,.1));
+  border-top:4px solid #ef4444;
+}
+
+.type-card.float{
+  background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(96,165,250,.1));
+  border-top:4px solid #3b82f6;
+}
+
+.type-card.str{
+  background:linear-gradient(135deg,rgba(34,197,94,.2),rgba(74,222,128,.1));
+  border-top:4px solid #22c55e;
+}
+
+.type-card.bool{
+  background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(253,224,71,.1));
+  border-top:4px solid #fbbf24;
+}
+
+.type-card:hover{
+  transform:translateY(-15px) scale(1.05);
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="module-hero">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn">← Accueil</a>
+            <a href="module2.html" class="prev-module">← Module 2</a>
+            <a href="module4.html" class="next-module">Module 4 →</a>
+        </div>
+        <div class="module-header">
+            <div class="module-badge">3️⃣ MODULE 3</div>
+            <h1>Listes & Dictionnaires</h1>
+            <p>Stocke tes followers, scores, données comme un pro. Explications ultra-simples + 100 exemples pratiques.</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <section class="lesson-section">
+            <h2>📦 1. Les Listes - Tes Sacs à Dos Magiques</h2>
+            <p>Imagine un sac avec plusieurs poches. Chaque poche = un truc différent. Ta liste TikTok followers.</p>
+            
+            <div class="code-demo-large">
+                <pre><code># Créer une liste (crochets [])
+followers = ["Ali", "Awa", "Ousmane", "Fatou"]
+scores = [95, 82, 100, 78]
+
+# Longueur
+print(len(followers))  # 4
+
+# Accéder (index commence à 0!)
+print(followers[0])    # "Ali" (premier)
+print(followers[-1])   # "Fatou" (dernier)</code></pre>
+            </div>
+
+            <h3>Les Super-Pouvoirs des Listes</h3>
+            <table class="powers-table">
+                <thead>
+                    <tr><th>Pouvoir</th><th>Code</th><th>Exemple</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Ajouter fin</td><td><code>followers.append("Issa")</code></td><td>5 amis</td></tr>
+                    <tr><td>Insérer</td><td><code>followers.insert(1, "Zara")</code></td><td>Ali, Zara, Awa...</td></tr>
+                    <tr><td>Supprimer</td><td><code>followers.remove("Fatou")</code></td><td>4 amis</td></tr>
+                    <tr><td>Pop (dernier)</td><td><code>dernier = followers.pop()</code></td><td>Retire + retourne</td></tr>
+                    <tr><td>Trier</td><td><code>scores.sort()</code></td><td>78,82,95,100</td></tr>
+                    <tr><td>Inverser</td><td><code>scores.reverse()</code></td><td>100,95,82,78</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>🔄 Parcourir les Listes (for magique)</h2>
+            <p>Comme compter tes followers un par un.</p>
+            <pre><code># Simple
+for follower in followers:
+    print(f"Shoutout à {follower}!")
+
+# Avec index
+for i in range(len(scores)):
+    print(f"Position {i+1}: {scores[i]}")
+
+# enumerate = combo parfait
+for position, score in enumerate(scores, 1):
+    print(f"{position}. Score: {score}")</code></pre>
+
+            <div class="challenge-pro">
+                <h4>🚀 Challenge Pro</h4>
+                <p>Liste de tes notes lycée. Calcule moyenne + meilleur/pire.</p>
+                <textarea class="challenge-pro-input"></textarea>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>📖 2. Dictionnaires - Tes Carnets Secrets</h2>
+            <p>Liste = sac anonyme. Dico = sac avec étiquettes. Parfait pour tes stats joueur.</p>
+            
+            <pre><code># Créer (clés:valeurs)
+joueur = {
+    "nom": "H@CKERBOY",
+    "age": 17,
+    "ville": "Bamako",
+    "followers": 1250,
+    "niveau": "Pro"
+}
+
+# Accéder
+print(joueur["nom"])      # H@CKERBOY
+print(joueur.get("age"))  # 17 (sûr)
+
+# Ajouter/Modifier
+joueur["crypto"] = 500
+joueur["followers"] = 2000
+
+# Parcourir
+for cle, valeur in joueur.items():
+    print(f"{cle}: {valeur}")
+
+# Clés/Valeurs
+print(joueur.keys())   # dict_keys(['nom', 'age'...])
+print(list(joueur.values()))  # ['H@CKERBOY', 17...]</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>🎮 Mini-Projet : Leaderboard Gaming</h2>
+            <pre><code># Leaderboard AÎN
+classement = {
+    "A1": 2500,
+    "H@CKERBOY": 3200,
+    "ProGamer": 2800
+}
+
+# Top 3
+top3 = sorted(classement.items(), key=lambda x: x[1], reverse=True)[:3]
+print("🏆 TOP 3:")
+for i, (pseudo, score) in enumerate(top3, 1):
+    print(f"{i}. {pseudo}: {score} pts")</code></pre>
+        </section>
+
+        <section class="module-end">
+            <div class="summary-badges">
+                <span>✅ Listes = [crochets]</span>
+                <span>✅ append(), pop(), sort()</span>
+                <span>✅ Dicos = {clé:valeur}</span>
+                <span>✅ .items(), .get()</span>
+            </div>
+            <a href="module4.html" class="next-module-big">🚀 Module 4 : Fonctions</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Module 3 Masterisé ! Tes données sont maintenant organisées comme un vrai dev.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5 - Fichiers & Données | H@CKERBOY Python</title>
+    <style>
+        body{background:linear-gradient(180deg,#0f172a 0%,#065f46 70%,#047857 100%);}
+.file-modes th{background:linear-gradient(135deg,#10b981,#059669) !important;}
+.json-python-table table{border-spacing:0;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(16,185,129,.2);}
+.json-python-table th{background:linear-gradient(135deg,#10b981,#059669);color:white;}
+.json-python-table tr:nth-child(even){background:rgba(16,185,129,.05);}
+    </style>
+</head>
+<body>
+    <header class="module-hero">
+        <div class="nav-top">
+            <a href="index.html" class="back-btn">← Accueil</a>
+            <a href="module4.html" class="prev-module">← Module 4</a>
+            <a href="module6.html" class="next-module">Module 6 →</a>
+        </div>
+        <div class="module-header">
+            <div class="module-badge">5️⃣ MODULE 5</div>
+            <h1>Fichiers, JSON, CSV - Le Monde Réel</h1>
+            <p>Lire/écrire tes données comme un vrai dev. Sauvegarde tes bots, trading data...</p>
+        </div>
+    </header>
+
+    <main class="module-content">
+        <section class="lesson-section">
+            <h2>📄 1. Lire/Écrire Fichiers Texte - Tes Carnets</h2>
+            <p>Comme écrire dans un cahier et le relire demain.</p>
+            
+            <pre><code># ÉCRIRE
+with open("mon_cahier.txt", "w", encoding="utf-8") as fichier:
+    fichier.write("Salut H@CKERBOY !
+")
+    fichier.write("Aujourd'hui: Python grind
+")
+    fichier.writelines(["Ligne 3
+", "Ligne 4
+"])
+
+# LIRE
+with open("mon_cahier.txt", "r", encoding="utf-8") as fichier:
+    contenu = fichier.read()
+    print(contenu)
+
+# Ligne par ligne
+with open("mon_cahier.txt", "r") as f:
+    for ligne in f:
+        print(ligne.strip())</code></pre>
+
+            <h3>Les Modes Magiques</h3>
+            <table class="file-modes">
+                <tr><th>Mode</th><th>Action</th><th>Exemple</th></tr>
+                <tr><td>"r"</td><td>Lire seul</td><td>Lire journal</td></tr>
+                <tr><td>"w"</td><td>Écrire (efface)</td><td>Nouveau fichier</td></tr>
+                <tr><td>"a"</td><td>Ajouter fin</td><td>Log continu</td></tr>
+                <tr><td>"r+"</td><td>Lire+Écrire</td><td>Edit existant</td></tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>💾 2. JSON - Format Universel 𝔻𝕖𝕖𝕡𝕞𝕠𝕙𝕒</h2>
+            <p>Comme tes configs Discord. Parfait pour APIs, sauvegardes.</p>
+            <pre><code>import json
+
+# DICT → JSON
+data = {
+    "joueur": "H@CKERBOY",
+    "scores": [95, 100, 82],
+    "amis": ["Ali", "Awa"]
+}
+
+# Sauvegarder
+with open("savegame.json", "w") as f:
+    json.dump(data, f, indent=4, ensure_ascii=False)
+
+# Charger
+with open("savegame.json", "r") as f:
+    loaded = json.load(f)
+    print(loaded["joueur"])</code></pre>
+
+            <h3>JSON vs Python</h3>
+            <div class="json-python-table">
+                <table>
+                    <tr><th>Python</th><th>JSON</th></tr>
+                    <tr><td>dict</td><td>{}</td></tr>
+                    <tr><td>list</td><td>[]</td></tr>
+                    <tr><td>str</td><td>"text"</td></tr>
+                    <tr><td>int/float</td><td>123 / 3.14</td></tr>
+                    <tr><td>True/False</td><td>true/false</td></tr>
+                    <tr><td>None</td><td>null</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>📊 3. CSV - Excel pour Devs</h2>
+            <p>Tes trades crypto, notes lycée en tableau.</p>
+            <pre><code>import csv
+
+# ÉCRIRE CSV
+trades = [
+    ["Date", "Crypto", "Prix", "Quantité", "Profit"],
+    ["2026-01-28", "BTC", 65000, 0.01, 650],
+    ["2026-01-29", "ETH", 2800, 1.5, 4200]
+]
+
+with open("trades.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerows(trades)
+
+# LIRE CSV
+with open("trades.csv", "r") as f:
+    reader = csv.reader(f)
+    for row in reader:
+        print(row)</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>🎮 Projet : Journal Trading Auto</h2>
+            <pre><code>def save_trade(date, crypto, prix, qte):
+    trade = [date, crypto, prix, qte, prix*qte]
+    with open("journal_trading.csv", "a", newline="") as f:
+        csv.writer(f).writerow(trade)
+
+# Usage
+save_trade("2026-01-28", "BTC", 65000, 0.01)
+save_trade("2026-01-28", "SOL", 150, 10)</code></pre>
+        </section>
+
+        <section class="module-end">
+            <div class="file-badges">
+                <span>✅ with open() as f:</span>
+                <span>✅ json.dump/load</span>
+                <span>✅ csv.writer/reader</span>
+                <span>✅ encoding="utf-8"</span>
+            </div>
+            <a href="module6.html" class="next-module-big">🚀 Module 6 : Librairies</a>
+        </section>
+    </main>
+</body>
+</html>
